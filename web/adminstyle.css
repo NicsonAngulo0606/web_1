@@ -1,0 +1,922 @@
+/* Tus estilos actuales */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  overflow-x: hidden; /* Evitar scroll horizontal */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden; /* Evitar desbordamientos */
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #343a40;
+  font-size: 2rem;
+}
+
+#logout-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#logout-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+.filters {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filters input, .filters button {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filters input:focus, .filters button:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.filters button {
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.filters button:hover {
+  background-color: #138496;
+  transform: scale(1.05);
+}
+
+.stats {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.stats p {
+  margin: 5px 0;
+  color: #343a40;
+}
+
+/* Estilos para la tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background-color: #fff;
+  table-layout: fixed;
+}
+
+/* --- Anchos para la tabla de 6 columnas (se aplicará a ambos paneles) --- */
+#pedidos-table th:nth-child(1),
+#pedidos-table td:nth-child(1) { width: 20%; } /*Cliente */
+
+#pedidos-table th:nth-child(2),
+#pedidos-table td:nth-child(2) { width: 10%; } /* Fecha */
+
+#pedidos-table th:nth-child(3),
+#pedidos-table td:nth-child(3) { width: 10%; } /* Tipo de Pedido */
+
+#pedidos-table th:nth-child(4),
+#pedidos-table td:nth-child(4) { width: 32%; } /* Productos */
+
+#pedidos-table th:nth-child(5),
+#pedidos-table td:nth-child(5) { width: 8%;  } /* Facturado */
+
+#pedidos-table th:nth-child(6),
+#pedidos-table td:nth-child(6) { width: 20%; } /* Acciones */
+
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+th {
+  background-color: #343a40;
+  color: #fff;
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+.facturado-checkbox {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.facturado-checkbox:hover {
+  transform: scale(1.1);
+}
+
+/* Estilos para el botón de Eliminar */
+.eliminar-btn {
+  background-color: #dc3545; /* Rojo */
+  color: white;
+  border: none;
+  border-radius: 4px; /* Reducir el radio de borde */
+  padding: 6px 10px; /* Padding más compacto */
+  font-size: 12px; /* Tamaño de fuente reducido */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-right: 10px; /* Más espacio entre botones */
+  display: inline-flex; /* Usar flexbox para alinear mejor */
+  align-items: center; /* Centrar el contenido verticalmente */
+  justify-content: center; /* Centrar el contenido horizontalmente */
+}
+
+.eliminar-btn:hover {
+  background-color: #c82333; /* Rojo más oscuro al pasar el mouse */
+  transform: scale(1.05); /* Efecto de escala al pasar el mouse */
+}
+
+/* Estilos para el botón de Descargar PDF */
+.descargar-pdf-btn {
+  background-color: #17a2b8; /* Azul */
+  color: white;
+  border: none;
+  border-radius: 4px; /* Reducir el radio de borde */
+  padding: 6px 10px; /* Padding más compacto */
+  font-size: 12px; /* Tamaño de fuente reducido */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-right: 10px; /* Más espacio entre botones */
+  display: inline-flex; /* Usar flexbox para alinear mejor */
+  align-items: center; /* Centrar el contenido verticalmente */
+  justify-content: center; /* Centrar el contenido horizontalmente */
+}
+
+.descargar-pdf-btn:hover {
+  background-color: #138496; /* Azul más oscuro al pasar el mouse */
+  transform: scale(1.05); /* Efecto de escala al pasar el mouse */
+}
+
+#descargar-formato-facturas-btn, #exportar-excel-btn {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#descargar-formato-facturas-btn:hover, #exportar-excel-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+#descargar-formato-facturas-btn {
+  background-color: #007bff;
+}
+
+#descargar-formato-facturas-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Estilos para móviles */
+@media (max-width: 768px) {
+  table {
+    display: none;
+  }
+
+  .pedidos-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pedido-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+    margin-bottom: 15px;
+  }
+
+  .pedido-card:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .pedido-card .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pedido-card .details {
+    display: none;
+    margin-top: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .pedido-card.expanded .details {
+    display: block;
+  }
+
+  .pedido-card .details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pedido-card .details ul li {
+    margin-bottom: 5px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .pedido-card .acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .pedido-card .acciones .facturado-checkbox {
+    margin-right: 10px;
+    cursor: pointer;
+    transform: scale(1.2);
+  }
+
+  .pedido-card .acciones .facturado-checkbox:hover {
+    transform: scale(1.3);
+  }
+
+  /* Evitar saltos en el scroll */
+  body {
+    overflow-y: scroll; /* Forzar el scroll vertical */
+    -webkit-overflow-scrolling: touch; /* Mejorar el scroll en iOS */
+  }
+
+  .container {
+    min-height: 100vh; /* Usar min-height en lugar de height */
+    overflow-y: auto; /* Asegurar que el contenido sea desplazable */
+  }
+}
+
+/* Estilos para el botón de mostrar/ocultar productos */
+.toggle-productos-btn {
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.toggle-productos-btn:hover {
+  background-color: #138496;
+  transform: scale(1.05);
+}
+
+/* Estilos para la lista de productos */
+.productos-list {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style-type: none;
+  display: none; /* Ocultar por defecto */
+}
+
+.productos-list.visible {
+  display: block; /* Mostrar cuando está activa */
+}
+
+.productos-list li {
+  margin-bottom: 5px;
+}
+
+/* Nuevos estilos para los títulos de los filtros */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 200px; /* Ajustar el tamaño de los grupos de filtros */
+}
+
+.filter-group label {
+  font-size: 14px;
+  color: #555;
+  font-weight: bold;
+}
+
+.filter-group input,
+.filter-group select,
+.filter-group button {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-group input:focus,
+.filter-group select:focus,
+.filter-group button:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.filter-group button {
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.filter-group button:hover {
+  background-color: #138496;
+  transform: scale(1.05);
+}
+
+/* Ajustes para móviles */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    flex: 1 1 auto;
+  }
+}
+
+/* Estilos para el modal de borrar pedidos */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.close-modal {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #555;
+}
+
+.close-modal:hover {
+  color: #000;
+}
+
+.modal-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-filters .filter-group {
+  flex: 1 1 auto;
+}
+
+#confirm-delete-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#confirm-delete-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+.export-buttons {
+  display: flex;
+  flex-wrap: wrap; /* <-- AÑADE ESTA LÍNEA */
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#delete-range-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#delete-range-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+
+/* Estilos para la página de edición de pedidos */
+#pedido-info {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+#pedido-info p {
+  margin: 5px 0;
+  color: #343a40;
+}
+
+#productos-list {
+  margin-bottom: 20px;
+}
+
+.producto-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.producto-item input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  flex: 1;
+}
+
+.eliminar-producto-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 6px 10px; /* Ajustar el padding para que sea más compacto */
+  font-size: 12px; /* Reducir el tamaño de la fuente */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.eliminar-producto-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+#add-producto-btn, #save-pedido-btn, #cancel-btn {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#add-producto-btn:hover, #save-pedido-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+#cancel-btn {
+  background-color: #6c757d;
+}
+
+#cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+
+
+
+
+
+/* Estilos para el botón de Editar */
+.editar-btn {
+  background-color: #4caf50; /* Verde */
+  color: white;
+  border: none;
+  border-radius: 4px; /* Reducir el radio de borde */
+  padding: 6px 10px; /* Padding más compacto */
+  font-size: 12px; /* Tamaño de fuente reducido */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-right: 10px; /* Más espacio entre botones */
+  display: inline-flex; /* Usar flexbox para alinear mejor */
+  align-items: center; /* Centrar el contenido verticalmente */
+  justify-content: center; /* Centrar el contenido horizontalmente */
+}
+
+.editar-btn:hover {
+  background-color: #43a047; /* Verde más oscuro al pasar el mouse */
+  transform: scale(1.05); /* Efecto de escala al pasar el mouse */
+}
+
+/* Estilos para móviles */
+@media (max-width: 768px) {
+  .editar-btn, .eliminar-btn, .descargar-pdf-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-right: 5px;
+    margin-bottom: 5px; /* Espacio inferior para evitar solapamientos */
+  }
+}
+
+/* Estilos para PC */
+@media (min-width: 769px) {
+  .editar-btn, .eliminar-btn {
+    margin-right: 10px; /* Espacio entre "Editar" y "Eliminar" */
+    margin-bottom: 0; /* Sin margen inferior para que estén en la misma línea */
+  }
+
+  .descargar-pdf-btn {
+    margin-top: 10px; /* Añadir margen superior para separar "Descargar PDF" */
+    margin-right: 10px; /* Espacio a la derecha */
+  }
+}
+
+
+/* Añade esto al final de tu adminstyle.css */
+@media (max-width: 768px) {
+  /* Ajustes generales para los filtros */
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Contenedor de cada grupo de filtro */
+  .filter-group {
+    width: 100%;
+  }
+
+  /* Estilo específico para el select de Tipo de Pedido */
+  #filter-tipo-pedido {
+    width: 100%;
+    min-height: 45px; /* Altura mínima para contener múltiples líneas */
+    white-space: normal !important; /* Fuerza el salto de línea */
+    word-wrap: break-word !important; /* Rompe palabras largas */
+    overflow-wrap: anywhere !important; /* Asegura el ajuste del texto */
+    text-overflow: clip !important; /* Evita puntos suspensivos */
+    padding: 10px 30px 10px 10px; /* Espacio para el ícono */
+    -webkit-appearance: none; /* Elimina estilos nativos en iOS */
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+  }
+
+  /* Ajuste para los botones de acción */
+  .filter-group:last-child {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .filter-group:last-child button {
+    flex: 1;
+    padding: 12px;
+  }
+}
+
+/* Ajuste adicional para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  #filter-tipo-pedido {
+    font-size: 14px; /* Tamaño de fuente ligeramente menor */
+  }
+  
+  .filter-group:last-child {
+    flex-direction: column;
+  }
+  
+  .filter-group:last-child button {
+    width: 100%;
+  }
+}
+
+
+
+
+
+/* Estilos para los botones dentro del modal de opciones de PDF */
+.modal-buttons {
+  display: flex;
+  flex-direction: column; /* Apila los botones verticalmente */
+  gap: 10px; /* Espacio entre los botones */
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  background-color: #007bff; /* Un azul estándar y claro */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.modal-buttons button:hover {
+  background-color: #0056b3; /* Un azul más oscuro al pasar el mouse */
+}
+
+
+/* --- Estilos para la Columna de Estado --- */
+
+.estado-pedido {
+  padding: 5px 10px;
+  border-radius: 15px; /* Píldora redondeada */
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  white-space: nowrap; /* Evita que el texto se rompa */
+}
+
+.estado-pendiente {
+  background-color: #f39c12; /* Naranja */
+}
+
+.estado-modificado {
+  background-color: #27ae60; /* Verde */
+}
+
+/* Ajustes para la tarjeta en móvil */
+.pedido-card .estado-info {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+
+/* AÑADE ESTO AL FINAL de adminstyle.css */
+td .estado-pedido {
+  margin-top: 8px;
+  display: inline-block; /* Permite que el margen superior funcione */
+}
+
+
+
+/* Contenedor para los botones de navegación superiores */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between; /* Alinea un botón a la izquierda y otro a la derecha */
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Estilo para el nuevo botón de Volver al Menú */
+#back-to-menu-btn {
+  background-color: #6c757d; /* Un color gris neutro */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#back-to-menu-btn:hover {
+  background-color: #5a6268;
+  transform: scale(1.05);
+}
+
+/* Ajuste para que #logout-btn no tenga margen inferior cuando está en el contenedor */
+.nav-buttons #logout-btn {
+  margin-bottom: 0;
+}
+
+
+
+/* --- Estilos Mejorados para el Modal de Selección de Proyectado --- */
+
+/* Contenido principal del modal (ya existente, pero aseguramos coherencia) */
+.modal-content {
+  display: flex;
+  flex-direction: column; /* Organiza el contenido verticalmente */
+  width: 90%;
+  max-width: 600px; /* Un poco más ancho para PC */
+}
+
+/* Controles superiores (Seleccionar Todos) */
+.proyectado-controls {
+  padding: 12px 15px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.proyectado-controls label {
+  font-weight: 600; /* Ligeramente más grueso */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Espacio entre checkbox y texto */
+  font-size: 16px;
+}
+
+#proyectado-select-all {
+  width: 20px;
+  height: 20px;
+  accent-color: #007bff; /* Color del check */
+}
+
+/* Lista de pedidos con scroll */
+.proyectado-pedidos-list {
+  max-height: 50vh; /* Aumentamos un poco la altura máxima */
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 5px 15px; /* Más padding horizontal */
+  text-align: left;
+  flex-grow: 1; /* Permite que la lista ocupe el espacio disponible */
+  margin-bottom: 20px;
+}
+
+/* Cada item de la lista */
+.proyectado-pedido-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 5px;
+  border-bottom: 1px solid #f1f1f1;
+  transition: background-color 0.2s ease; /* Efecto suave al pasar el mouse */
+}
+
+.proyectado-pedido-item:hover {
+  background-color: #f8f9fa; /* Resaltado sutil */
+}
+
+.proyectado-pedido-item:last-child {
+  border-bottom: none;
+}
+
+/* Checkbox de cada item */
+.proyectado-pedido-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 15px;
+  flex-shrink: 0; /* Evita que el checkbox se encoja */
+  accent-color: #007bff;
+}
+
+/* Etiqueta de cada item */
+.proyectado-pedido-item label {
+  font-size: 15px;
+  cursor: pointer;
+  color: #343a40;
+  line-height: 1.4;
+}
+
+/* Botón final para generar el proyectado */
+#generar-proyectado-btn {
+  background-color: #28a745; /* Verde, igual que los otros botones de exportación */
+  font-size: 16px; /* Más grande y legible */
+  padding: 12px 20px;
+  width: 100%;
+  margin-top: auto; /* Empuja el botón al final del modal */
+}
+
+#generar-proyectado-btn:hover {
+  background-color: #218838;
+}
+
+/* --- Mejoras Responsivas para el Modal --- */
+
+@media (max-width: 768px) {
+  .modal-content {
+    /* Ocupa casi toda la pantalla en móviles, se siente más nativo */
+    width: 95vw;
+    height: 85vh;
+    padding: 15px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.2rem;
+  }
+  
+  .modal-content p {
+    font-size: 0.9rem;
+  }
+
+  .proyectado-pedidos-list {
+    /* La lista ocupa todo el espacio vertical disponible en móvil */
+    flex-grow: 1;
+    min-height: 0; /* Necesario para que flex-grow funcione correctamente */
+  }
+
+  .proyectado-pedido-item label {
+    font-size: 14px;
+  }
+}
+
+
+
+
+
+/* Estilo específico para el botón de la Papelera */
+#ir-papelera-btn {
+  background-color: #343a40; /* Gris oscuro, consistente con la cabecera de la tabla */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#ir-papelera-btn:hover {
+  background-color: #23272b; /* Un gris un poco más oscuro */
+  transform: scale(1.05);
+}
+
+
+
+/* --- Estilos para el botón de Restaurar en la Papelera --- */
+.restaurar-btn {
+  background-color: #007bff; /* Azul primario, similar a facturas */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.restaurar-btn:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* Ajuste para móvil (hereda de la regla existente) */
+@media (max-width: 768px) {
+  .restaurar-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+  }
+}

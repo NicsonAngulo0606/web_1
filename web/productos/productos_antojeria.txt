@@ -1,0 +1,290 @@
+acelga x atd antojeria
+acelga x kg antojeria
+aji amarillo x kg antojeria
+aji amarillo x uni antojeria
+aji charapita x kg antojeria
+aji charapita x uni antojeria
+aji limo x kg antojeria
+aji limo x uni antojeria
+aji mirasol x kg antojeria
+aji mirasol x uni antojeria
+ajo pelado x kg antojeria
+ajo pelado x uni antojeria
+albahaca x atd antojeria
+albahaca x kg antojeria
+alcachofa pelada x kg antojeria
+alcachofa pelada x uni antojeria
+arverja x kg antojeria
+apio x uni antojeria
+apio x atd antojeria
+apio x kg antojeria
+berenjena x uni antojeria
+berenjena x kg antojeria
+berenjena x bandeja antojeria
+beterraga x atd antojeria
+beterraga x kg antojeria
+beterraga x uni antojeria
+brocoli x kg antojeria
+brocoli x uni antojeria
+camote amarillo x kg antojeria
+camote amarillo x uni antojeria
+cebolla blanca x uni antojeria
+cebolla blanca x kg antojeria
+cebolla china x atd antojeria
+cebolla china x kg antojeria
+cebolla roja x uni antojeria
+cebolla roja x kg antojeria
+cebada x kg antojeria
+champiñones x pqt antojeria
+champiñones x kg antojeria
+chicha de jora x botella antojeria
+choclo desgranado x kg antojeria
+choclo x uni antojeria
+choclo x kg antojeria
+col china x uni antojeria
+col china x kg antojeria
+col criolla x uni antojeria
+col criolla x kg antojeria
+col morada x uni antojeria
+col morada x kg antojeria
+colantao x kg antojeria
+coliflor x uni antojeria
+coliflor x kg antojeria
+culantro x atd antojeria
+culantro x kg antojeria
+emoliente x pqt antojeria
+esparrago x atd antojeria
+esparrago x kg antojeria
+espinaca x kg antojeria
+espinaca x atd antojeria
+espinaca x uni antojeria
+frejol verde x kg antojeria
+frejol chino x kg antojeria
+habas x kg antojeria
+hierba buena x atd antojeria
+hierba buena x kg antojeria
+hierba luisa x atd antojeria
+hierba luisa x kg antojeria
+huacatay x atd antojeria
+huacatay x kg antojeria
+kion x uni antojeria
+kion x kg antojeria
+lechuga americana x uni antojeria
+lechuga americana x kg antojeria
+lechuga morada x uni antojeria
+lechuga morada x kg antojeria
+lechuga organica x uni antojeria
+lechuga organica x kg antojeria
+lechuga romana x uni antojeria
+lechuga romana x kg antojeria
+limon x kg antojeria
+limon x uni antojeria 
+pitahaya x kg antojeria
+pitahaya x uni antojeria
+frejol canario x kg antojeria
+maiz morado x kg antojeria
+maiz morado x uni antojeria
+manzanilla x atd antojeria
+manzanilla x kg antojeria
+nabo x atd antojeria
+nabo x kg antojeria
+olluco x kg antojeria
+muña x atd antojeria
+muña x kg antojeria
+olluco picado x kg antojeria
+papa amarilla x uni antojeria
+papa amarilla x kg antojeria
+papa amarilla ambo x uni antojeria
+papa amarilla ambo x kg antojeria
+papa canchan x kg antojeria
+papa canchan x uni antojeria
+papa peruanita x kg antojeria
+papa peruanita x uni antojeria
+papa peruanita bb x kg antojeria
+papa peruanita bb x uni antojeria
+papa huayro x kg antojeria
+papa huayro x uni antojeria
+papa yungay x kg antojeria
+papa yungay x uni antojeria
+papa nativa x uni antojeria
+papa nativa x kg antojeria
+pasta wantan x kg antojeria
+pasta wantan x pqt antojeria
+pepino verde x uni antojeria
+pepino verde x kg antojeria
+pepino japones x kg antojeria
+pepino japones x uni antojeria
+perejil criollo x atd antojeria
+perejil criollo x kg antojeria
+pimiento amarillo x uni antojeria
+pimiento amarillo x kg antojeria
+pimiento rojo x uni antojeria
+pimiento rojo x kg antojeria
+pimiento verde x uni antojeria
+pimiento verde x kg antojeria
+pitahaya x uni antojeria
+pitahaya x kg antojeria
+poro x uni antojeria
+poro x atd antojeria
+poro x kg antojeria
+rabanito x uni antojeria
+rabanito x atd antojeria
+rabanito x kg antojeria
+rocoto x kg antojeria
+rocoto x uni antojeria
+tomate cherry x pqt antojeria
+tomate cherry x cajita antojeria
+tomate cherry x kg antojeria
+tomate x kg antojeria
+tomate x uni antojeria
+tomillo x atd antojeria
+tomillo x kg antojeria
+vainita x kg antojeria
+yuca x uni antojeria
+yuca x kg antojeria
+zanahoria x uni antojeria
+zanahoria x kg antojeria
+zapallo loche x uni antojeria
+zapallo loche x kg antojeria
+zapallito italiano x uni antojeria
+zapallito italiano x kg antojeria
+zapallo macre x uni antojeria
+zapallo macre x kg antojeria
+arugula organica x atd antojeria
+arugula organica x kg antojeria
+arugula bb x bolsa antojeria
+vainita bb x cajita antojeria
+vainita bb x kg antojeria
+vainita bb x pqt antojeria
+brote de beterraga x cajita antojeria
+brote de culantro x bandeja antojeria
+brote de alfalfa x bandeja antojeria
+pacchoy x atd antojeria
+pacchoy x kg antojeria
+pacchoy x uni antojeria
+flores comestibles x bandeja antojeria
+micromix x cajita antojeria
+flor de jamaica x kg antojeria
+choclo bb x bandeja antojeria
+aguaymanto entero x kg antojeria
+aguaymanto entero x cajita antojeria
+aguaymanto entero x taper antojeria
+aguaymanto pelado x kg antojeria
+aguaymanto pelado x cajita antojeria
+aguaymanto pelado x taper antojeria
+arandanos x kg antojeria
+arandanos x cajita antojeria
+pan molido x kg antojeria
+camu camu x caja antojeria
+camu camu x kg antojeria
+carambola x uni antojeria
+carambola x kg antojeria
+chirimoya x uni antojeria
+chirimoya x kg antojeria
+cocona x uni antojeria
+cocona x kg antojeria
+durazno x uni antojeria
+durazno x kg antojeria
+frambueza x cajita antojeria
+frambueza x bandeja antojeria
+frambueza x kg antojeria
+frambueza x pqt antojeria
+frambueza x taper antojeria
+fresa decoracion x kg antojeria
+fresa decoracion x uni antojeria
+fresa decoracion x cajita antojeria
+fresa decoracion x taper antojeria
+fresa pelada x kg antojeria
+granadilla x kg antojeria
+granadilla x uni antojeria
+guanabana x kg antojeria
+guanabana x uni antojeria
+higo x kg antojeria
+higo x pqt antojeria
+higo x atd antojeria
+hoja de higo x kg antojeria
+hoja de higo x pqt antojeria
+hoja de higo x atd antojeria
+kiwi x kg antojeria
+kiwi x uni antojeria
+lima x kg antojeria
+lima x uni antojeria
+lucuma x uni antojeria
+lucuma x kg antojeria
+mandarina x kg antojeria
+mandarina x uni antojeria
+mango x kg antojeria
+mango x uni antojeria
+mango x caja antojeria
+manzana chilena roja x uni antojeria
+manzana chilena roja x kg antojeria
+manzana chilena verde x uni antojeria
+manzana chilena verde x kg antojeria
+manzana de agua x uni antojeria
+manzana de agua x kg antojeria
+manzana delicia x uni antojeria
+manzana delicia x kg antojeria
+manzana israel x kg antojeria
+manzana israel x uni antojeria
+manzana de caña x kg antojeria
+manzana de caña x uni antojeria
+maracuya x uni antojeria
+maracuya x kg antojeria
+melon x uni antojeria
+melon x kg antojeria
+melon x caja antojeria
+membrillo x kg antojeria
+membrillo x uni antojeria
+mora x kg antojeria
+naranja de mesa x uni antojeria
+naranja de mesa x kg antojeria
+naranja de jugo x kg antojeria
+naranja de jugo x uni antojeria
+naranja de jugo x caja antojeria
+palta x kg antojeria
+palta x uni antojeria
+palta x caja antojeria
+maca harina x kg antojeria
+soya molida x kg antojeria
+siete semillas x kg antojeria
+papaya x uni antojeria
+papaya x caja antojeria
+papaya x kg antojeria
+pera x uni antojeria
+pera x kg antojeria
+piña golden x uni antojeria
+piña golden x kg antojeria
+piña golden x caja antojeria
+piña hawaiana x uni antojeria
+piña hawaiana x kg antojeria
+piña hawaiana x caja antojeria
+platano bellaco x uni antojeria
+platano bellaco x kg antojeria
+platano bellaco x caja antojeria
+platano bellaco maduro x uni antojeria
+platano bellaco maduro x kg antojeria
+platano bellaco maduro x caja antojeria
+platano bellaco verde x uni antojeria
+platano bellaco verde x kg antojeria
+platano bellaco verde x caja antojeria
+platano bizcocho x uni antojeria
+platano bizcocho x kg antojeria
+platano bizcocho x caja antojeria
+platano seda x uni antojeria
+platano seda x kg antojeria
+sandia x uni antojeria
+sandia x kg antojeria
+tuna roja x uni antojeria
+tuna roja x kg antojeria
+tuna roja x caja antojeria
+tuna verde x uni antojeria
+tuna verde x kg antojeria
+tuna verde x caja antojeria
+uva negra x kg antojeria
+uva negra x caja antojeria
+uva rosada x kg antojeria
+uva rosada x caja antojeria
+uva verde x kg antojeria
+uva verde x caja antojeria
+panca de choclo x pqt antojeria
+papa seca x kg antojeria

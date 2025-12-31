@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Autorizaciones</title>
+  <link rel="stylesheet" href="autorizaciones.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Panel de Autorizaciones</h1>
+    <div class="nav-buttons">
+      <button id="back-to-menu-btn">← Volver al Menú</button>
+      <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+    </div>  
+    <div class="filtros">
+      <label for="filtro-fecha">Fecha:</label>
+      <input type="date" id="filtro-fecha">
+      <label for="filtro-nombre">Nombre:</label>
+      <input type="text" id="filtro-nombre" placeholder="Buscar por nombre">
+      <button id="filtrar-btn">Filtrar</button>
+      <button id="ver-todos-btn">Ver Todos Los Clientes</button>
+    </div>
+    <button id="eliminar-rango-btn" class="eliminar-rango-btn">Eliminar registros por rango de fechas</button>
+    <table id="clientes-table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Estado</th>
+          <th>Imagen Transferencia</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Los clientes se cargarán aquí dinámicamente -->
+      </tbody>
+    </table>
+    <h2 id="todos-clientes-title" style="display:none; margin-top:32px; margin-bottom:8px; font-size:1.1em; color:#8e44ad;">Todos los Clientes</h2>
+    <table id="todos-clientes-table" style="display:none;">
+      <thead>
+        <tr>
+          <th>Correo</th>
+          <th>Nombre</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Todos los clientes se cargarán aquí dinámicamente -->
+      </tbody>
+    </table>
+    <div id="imagen-modal" class="modal" style="display:none;">
+      <span class="close-modal" id="close-modal">&times;</span>
+      <div class="modal-img-container">
+        <img id="modal-img" src="" alt="Comprobante de transferencia" style="max-width:500px; max-height:500px;"/>
+      </div>
+      <div class="zoom-btns-fixed">
+        <button id="zoom-in" class="zoom-btn">+</button>
+        <button id="zoom-out" class="zoom-btn">-</button>
+      </div>
+    </div>
+    <div id="modal-eliminar-rango" class="modal" style="display:none;">
+      <div class="modal-content" style="background:#fff;padding:2em;max-width:400px;margin:auto;position:relative;">
+        <span id="close-modal-eliminar-rango" style="position:absolute;top:10px;right:20px;cursor:pointer;font-size:2em;">&times;</span>
+        <h3>Eliminar registros por rango de fechas</h3>
+        <label>Desde: <input type="date" id="fecha-desde"></label><br><br>
+        <label>Hasta: <input type="date" id="fecha-hasta"></label><br><br>
+        <div id="cantidad-registros"></div>
+        <button id="contar-registros">Contar registros</button>
+        <button id="eliminar-registros" style="background:#e74c3c;color:#fff;">Eliminar</button>
+        <button id="cancelar-eliminar">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="autorizaciones.js"></script>
+</body>
+</html>

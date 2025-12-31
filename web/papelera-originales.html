@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papelera - Pedidos Originales</title>
+  <link rel="stylesheet" href="adminstyle.css"> <!-- Reutilizamos el mismo CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Papelera de Pedidos Originales</h1>
+    <div class="nav-buttons">
+      <button id="back-to-menu-btn">← Volver al Menú</button>
+      <!-- Podríamos añadir un botón para volver al panel principal si quieres -->
+    </div>
+
+    <!-- Tabla de pedidos archivados -->
+    <table id="pedidos-table">
+      <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Tipo de Pedido</th> <!-- NUEVA COLUMNA -->
+                <th>Productos</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+      <tbody>
+        <!-- Los pedidos archivados se cargarán aquí -->
+      </tbody>
+    </table>
+    
+    <!-- Tarjetas para móvil -->
+    <div id="pedidos-cards" class="pedidos-cards"></div>
+  </div>
+
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js"></script>
+  <script type="module" src="papelera-originales.js"></script> <!-- Nuevo script -->
+</body>
+</html>

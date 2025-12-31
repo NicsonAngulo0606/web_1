@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enviar Comprobante</title>
+  <link rel="stylesheet" href="enviar-imagen.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="upload-container">
+    <div class="upload-card">
+      <div class="card-header">
+        <button class="logout-btn" id="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+          </button>
+        <h1><i class="fas fa-file-upload"></i> Subir Comprobante</h1>
+        <p>Por favor, suba la imagen de su transferencia bancaria para verificación</p>
+      </div>
+      
+      <form id="upload-form" class="upload-form">
+        <div class="form-group">
+          <label for="customer-name">Nombre completo</label>
+          <select id="customer-name" name="customer-name" required>
+            <option value="">Cargando nombres...</option>
+          </select>
+        </div>
+        <div class="form-group" id="sede-group" style="display:none;">
+          <label for="sede-select">Selecciona tu sede</label>
+          <select id="sede-select" name="sede-select">
+            <option value="">Selecciona una sede</option>
+          </select>
+        </div>
+        
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="file-input" accept="image/*" hidden>
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <h3>Arrastra y suelta tu imagen aquí</h3>
+          <p>o haz clic para seleccionar</p>
+          <button type="button" class="btn-select">Seleccionar Archivo</button>
+        </div>
+        
+        <div class="preview-container" id="preview-container">
+          <img id="image-preview" class="image-preview">
+          <button type="button" id="remove-btn" class="btn-remove">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="form-footer">
+          <button type="submit" class="btn-submit" disabled id="submit-btn">
+            <i class="fas fa-paper-plane"></i> Enviar Comprobante
+          </button>
+        </div>
+      </form>
+      
+      <div class="upload-instructions">
+        <h3><i class="fas fa-info-circle"></i> Requisitos:</h3>
+        <ul>
+          <li>Formatos aceptados: JPG, PNG (máx. 5MB)</li>
+          <li>La imagen debe ser legible</li>
+          <li>Debe incluir los datos de la transferencia</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="status-modal" id="status-modal">
+      <div class="modal-content">
+        <div id="success-message">
+          <i class="fas fa-check-circle"></i>
+          <h2>¡Comprobante enviado!</h2>
+          <p>Hemos recibido tu imagen correctamente. Te notificaremos cuando sea verificada.</p>
+          <button id="close-success" class="btn-modal">Aceptar</button>
+        </div>
+        
+        <div id="error-message">
+          <i class="fas fa-exclamation-circle"></i>
+          <h2>Error al subir</h2>
+          <p id="error-text">Hubo un problema al subir tu comprobante. Por favor intenta nuevamente.</p>
+          <button id="close-error" class="btn-modal">Intentar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="enviar-imagen.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Pedido</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="encabezado-empresa">
+      <img src="./images/logo3.png" alt="Logo Corporación Peruana Agrofresh" class="logo-empresa">
+      <h2>Grupo Agrofresh Perú S.A.C.</h2>
+      <p>Formulario de pedidos en línea</p>
+    </div>
+
+    
+    <!-- Botón de cerrar sesión (oculto inicialmente) -->
+    <button id="cerrar-sesion" style="display: none;">Cerrar Sesión</button>
+
+    <!-- Campos para inicio de sesión -->
+    <div id="login-container">
+      <div class="form-group">
+        <label for="email-cliente">Correo electrónico:</label>
+        <input
+          type="email"
+          id="email-cliente"
+          placeholder="Escribe tu correo electrónico"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password-cliente">Contraseña:</label>
+        <input
+          type="password"
+          id="password-cliente"
+          placeholder="Escribe tu contraseña"
+          required
+        >
+      </div>
+
+      <button id="iniciar-sesion">Iniciar Sesión</button>
+    </div>
+
+    <!-- Selección de sede -->
+    <div id="sede-container" style="display: none;">
+      <label for="sede-select">Selecciona tu sede:</label>
+      <select id="sede-select">
+        <!-- Las opciones se llenarán dinámicamente con JavaScript -->
+      </select>
+    </div>
+
+    <!-- Formulario de pedido (oculto inicialmente) -->
+    <div id="formulario-pedido" style="display: none;">
+      <!-- Campo para escribir el nombre del cliente -->
+      <div class="form-group">
+        <label for="cliente">Cliente:</label>
+        <input
+          type="text"
+          id="cliente"
+          placeholder="Escribe el nombre del cliente"
+          oninput="this.value = this.value.toUpperCase()"
+          required
+          disabled
+        >
+        <span class="error-message" id="cliente-error"></span>
+      </div>
+
+      <!-- Checkbox para el tipo de pedido -->
+      <div class="form-group">
+        <label>Tipo de Pedido:</label>
+        <div class="tipo-pedido">
+          <label><input type="radio" name="tipoPedido" value="Nuevo Pedido" checked> Nuevo Pedido</label>
+          <label><input type="radio" name="tipoPedido" value="Aumento De Pedido Anterior (Facturar junto al pedido anterior)"> Aumento De Pedido Anterior (Facturar junto al pedido anterior)</label>
+          <label><input type="radio" name="tipoPedido" value="Aumento De Pedido Anterior (Facturar Aparte)"> Aumento De Pedido Anterior (Facturar Aparte)</label>
+          <label><input type="radio" name="tipoPedido" value="Corrección de Pedido (Se eliminará su pedido anterior)"> Corrección de Pedido (Se eliminará su pedido anterior)</label>
+        </div>
+      </div>
+
+      <!-- Lista de productos -->
+      <div id="productos-container">
+        <!-- Aquí no hay ningún bloque de producto por defecto -->
+      </div>
+
+      <!-- Botones para agregar y descargar -->
+      <button id="agregar-producto">Agregar Producto</button>
+
+      <!-- Botón para agregar productos que no están en la lista -->
+      <div class="form-group">
+        <p class="agregar-manual-text">¿Tu producto no se encuentra en la lista? <button id="agregar-manual">Clic aquí</button></p>
+      </div>
+
+      <!-- Contador de productos -->
+<div class="form-group">
+  <p id="contador-productos">Productos agregados: 0</p>
+</div>
+
+<button id="enviar-pedido" class="descargar-pdf-btn">
+  📄 Finalizar y Enviar Pedido
+</button>
+
+      <!-- Mensaje final -->
+      <p id="mensaje-final" class="mensaje-final">
+        ¡Tu pedido está listo! Haz clic en el botón de arriba para descargar el PDF.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación -->
+  <div id="modal-confirmacion" class="modal">
+    <div class="modal-contenido">
+      <h2>¡Gracias por tu pedido!</h2>
+      <p>Tu pedido ha sido enviado correctamente.</p>
+      <button id="descargar-pdf-modal">Descargar Pedido en PDF</button>
+    </div>
+  </div>
+
+  <!-- Panel de autorización para clientes no habilitados -->
+  <div id="panel-autorizacion" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <h2>No tienes autorizado enviar pedidos</h2>
+      <p>Por favor, contacta a tu administrador o envía un comprobante.</p>
+      <button id="btn-autorizacion-cerrar">Cerrar Sesión</button>
+      <button id="btn-autorizacion-comprobante">Enviar Comprobante</button>
+    </div>
+  </div>
+
+
+  <!-- Panel de restricción por horario -->
+  <div id="panel-horario" class="modal" style="display: none;">
+    <div class="modal-contenido">
+      <h2>Horario de pedidos restringido</h2>
+      <p>Los pedidos solo serán recibidos hasta antes de las 4pm (hora de Lima-Perú).</p>
+      <button id="btn-horario-cerrar">Cerrar Sesión</button>
+    </div>
+  </div>
+
+
+  
+  <!--Sweet Alert-->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Incluir jsPDF desde CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Cargar Firebase desde CDN -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="autorizacion-cliente.js"></script>
+</body>
+</html>

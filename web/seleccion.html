@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selección de Panel</title>
+  <link rel="stylesheet" href="seleccion.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Bienvenido</h1>
+    <p>Selecciona a qué panel deseas acceder:</p>
+    <div class="button-container">
+      <a href="admin.html">
+        <button class="selection-button"><span>Panel de Pedidos</span></button>
+      </a>
+      <!-- NUEVO BOTÓN AÑADIDO -->
+      <a href="admin-ejecucion.html">
+        <button class="selection-button"><span>Panel de Ejecución</span></button>
+      </a>
+      <a href="autorizaciones.html">
+        <button class="selection-button"><span>Panel de Autorizaciones</span></button>
+      </a>
+    </div>
+  </div>
+  <script type="module">
+    import { auth } from './firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+</body>
+</html>

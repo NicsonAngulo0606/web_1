@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Pedido de Ejecución</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Editar Pedido de Ejecución</h1>
+
+    <!-- Campo para escribir el nombre del cliente (deshabilitado) -->
+    <div class="form-group">
+      <label for="cliente">Cliente:</label>
+      <input
+        type="text"
+        id="cliente"
+        placeholder="Cargando nombre del cliente..."
+        oninput="this.value = this.value.toUpperCase()"
+        required 
+      >
+      <span class="error-message" id="cliente-error"></span>
+    </div>
+
+    <!-- Tipo de pedido (deshabilitado) -->
+    <div class="form-group">
+      <label>Tipo de Pedido:</label>
+      <div class="tipo-pedido">
+        <label><input type="radio" name="tipoPedido" value="Nuevo Pedido"> Nuevo Pedido</label>
+        <label><input type="radio" name="tipoPedido" value="Aumento De Pedido Anterior (Facturar junto al pedido anterior)"> Aumento De Pedido Anterior (Facturar junto al pedido anterior)</label>
+        <label><input type="radio" name="tipoPedido" value="Aumento De Pedido Anterior (Facturar Aparte)"> Aumento De Pedido Anterior (Facturar Aparte)</label>
+        <label><input type="radio" name="tipoPedido" value="Corrección de Pedido (Se eliminará su pedido anterior)"> Corrección de Pedido (Se eliminará su pedido anterior)</label>
+      </div>
+    </div>
+
+    <!-- Lista de productos -->
+    <div id="productos-container">
+      <!-- Los productos se cargarán dinámicamente aquí -->
+    </div>
+
+    <!-- Botones para agregar productos -->
+    <button id="agregar-producto">Agregar Producto</button>
+    <div class="form-group">
+      <p class="agregar-manual-text">¿Tu producto no se encuentra en la lista? <button id="agregar-manual">Clic aquí</button></p>
+    </div>
+
+    <!-- Checkbox para marcar el pedido como finalizado -->
+  <div class="form-group" id="estado-container">
+    <label class="estado-label">
+      <input type="checkbox" id="marcar-modificado-checkbox">
+      Marcar como Procesado (cambiará el estado a 'Modificado')
+    </label>
+    <p class="estado-descripcion">
+      Marca esta casilla únicamente cuando hayas terminado de registrar todos los pesajes y cantidades para el proyectado de este pedido.
+    </p>
+  </div>
+
+
+    <button id="guardar-cambios" class="descargar-pdf-btn">
+      💾 Guardar Cambios
+    </button>
+
+    <!-- Mensaje final -->
+    <p id="mensaje-final" class="mensaje-final">
+      ¡Modifica el pedido y haz clic en el botón de arriba para guardar los cambios!
+    </p>
+  </div>
+
+  <!-- Modal de Confirmación -->
+  <div id="modal-confirmacion" class="modal">
+    <div class="modal-contenido">
+      <h2>¡Cambios Guardados!</h2>
+      <p>El pedido de ejecución ha sido actualizado correctamente.</p>
+      <button id="volver-al-panel">Volver al Panel de Administración</button>
+    </div>
+  </div>
+
+  <script type="module">
+    // Script de seguridad para verificar que el usuario sea admin
+    import { auth, db } from './firebase-config.js';
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+      } else {
+        try {
+          const adminDocRef = doc(db, "PLACEHOLDER", user.email);
+          const adminDoc = await getDoc(adminDocRef);
+          if (!adminDoc.exists()) {
+            await auth.signOut();
+            window.location.href = "login.html";
+          }
+        } catch (error) {
+          await auth.signOut();
+          window.location.href = "login.html";
+        }
+      }
+    });
+  </script>
+
+  <!-- Cargar Firebase desde CDN -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js"></script>
+  <!--  CAMBIO IMPORTANTE: Apuntamos al nuevo archivo JS -->
+  <script type="module" src="edit-ejecucion.js"></script>
+</body>
+</html>

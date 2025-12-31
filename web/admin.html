@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="adminstyle.css">
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- SheetJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+  <style>
+    /* Estilo para el desenfoque */
+    .blur {
+      filter: blur(5px);
+      pointer-events: none; /* Evita que los usuarios interactúen con el contenido */
+    }
+
+    /* Ocultar el contenido del panel por defecto */
+    .hidden {
+      display: none;
+    }
+
+    /* Estilo para el mensaje de carga */
+    #loading-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5em;
+      color: #000;
+      z-index: 1000; /* Asegura que el mensaje esté por encima del contenido borroso */
+    }
+  </style>
+</head>
+<body>
+  <div class="container blur hidden" id="admin-panel">
+    <h1>Panel de Administración</h1>
+    <div class="nav-buttons">
+      <button id="back-to-menu-btn">← Volver al Menú</button>
+      <button id="logout-btn">Cerrar Sesión</button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <!-- Filtro por nombre -->
+      <div class="filter-group">
+        <label for="filter-name">Nombre del cliente</label>
+        <input type="text" id="filter-name" placeholder="Escribe un nombre">
+      </div>
+
+      <!-- Filtro por fecha de inicio -->
+      <div class="filter-group">
+        <label for="filter-start-date">Fecha de inicio</label>
+        <input type="date" id="filter-start-date">
+      </div>
+
+      <!-- Filtro por fecha de fin -->
+      <div class="filter-group">
+        <label for="filter-end-date">Fecha de fin</label>
+        <input type="date" id="filter-end-date">
+      </div>
+
+      <!-- Filtro por tipo de pedido -->
+<div class="filter-group">
+  <label for="filter-tipo-pedido">Tipo de pedido</label>
+  <select id="filter-tipo-pedido">
+    <option value="">Todos</option>
+    <option value="Nuevo Pedido">Nuevo Pedido</option>
+    <option value="Aumento De Pedido Anterior (Facturar junto al pedido anterior)">Aumento De Pedido Anterior (Facturar junto al pedido anterior)</option>
+    <option value="Aumento De Pedido Anterior (Facturar Aparte)">Aumento De Pedido Anterior (Facturar Aparte)</option>
+    <option value="Corrección de Pedido (Se eliminará su pedido anterior)">Corrección de Pedido (Se eliminará su pedido anterior)</option>
+  </select>
+</div>
+
+      <!-- Botones de acción -->
+      <div class="filter-group">
+        <label>&nbsp;</label> <!-- Espacio vacío para alinear los botones -->
+        <button id="filter-btn">Filtrar</button>
+        <button id="reset-filters-btn">Restablecer</button>
+      </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="stats">
+      <p>Total de pedidos: <span id="total-pedidos">0</span></p>
+      <p>Pedidos facturados: <span id="pedidos-facturados">0</span></p>
+      <p>Pedidos no facturados: <span id="pedidos-no-facturados">0</span></p>
+    </div>
+
+    <!-- Tabla de pedidos (para pantallas grandes) -->
+    <table id="pedidos-table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Tipo de Pedido</th>
+          <th>Productos</th>
+          <th>Facturado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Los pedidos se cargarán aquí dinámicamente -->
+      </tbody>
+    </table>
+
+    <!-- Tarjetas de pedidos (para móviles) -->
+    <div id="pedidos-cards" class="pedidos-cards">
+      <!-- Las tarjetas se cargarán aquí dinámicamente -->
+    </div>
+
+    <!-- Botones de exportación -->
+    <div class="export-buttons">
+      <button id="descargar-formato-facturas-btn">Descargar Formato Facturas</button>
+      <button id="exportar-excel-btn">Exportar a Excel</button>
+      <button id="delete-range-btn">Borrar por Rango de Fechas</button>
+      <button id="ir-papelera-btn">Ir a la Papelera</button>
+    </div>
+
+    <!-- Modal para borrar pedidos por rango de fechas -->
+    <div id="delete-range-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Borrar Pedidos por Rango de Fechas</h2>
+        <p>Se borrarán <span id="delete-count">0</span> pedidos en el rango seleccionado.</p>
+        <div class="modal-filters">
+          <div class="filter-group">
+            <label for="modal-start-date">Fecha de inicio</label>
+            <input type="date" id="modal-start-date">
+          </div>
+          <div class="filter-group">
+            <label for="modal-end-date">Fecha de fin</label>
+            <input type="date" id="modal-end-date">
+          </div>
+        </div>
+        <button id="confirm-delete-btn">Borrar Pedidos</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading-message">Verificando permisos...</div>
+
+
+  <!-- Modal de Selección para Proyectado -->
+  <div id="proyectado-selection-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-proyectado-modal">&times;</span>
+      <h2>Seleccionar Pedidos para el Proyectado</h2>
+      <p>Marca los pedidos que deseas incluir en la exportación.</p>
+      
+      <div class="proyectado-controls">
+        <label>
+          <input type="checkbox" id="proyectado-select-all">
+          Seleccionar Todos
+        </label>
+      </div>
+
+      <div id="proyectado-pedidos-list" class="proyectado-pedidos-list">
+        <!-- La lista de pedidos se generará aquí con JS -->
+      </div>
+
+      <button id="generar-proyectado-btn" class="descargar-pdf-btn">Generar Proyectado</button>
+    </div>
+  </div>
+
+
+
+  <script type="module">
+    import { auth } from './firebase-config.js';
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+
+    const db = getFirestore(); // Obtener la instancia de Firestore
+
+    // Verificar si el usuario está autenticado y es un administrador
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        // Si no hay usuario autenticado, redirigir a login.html
+        window.location.href = "login.html";
+      } else {
+        try {
+          // Verificar si el usuario es un administrador
+          const adminDocRef = doc(db, "PLACEHOLDER", user.email); // Usar el correo como ID del documento
+          const adminDoc = await getDoc(adminDocRef);
+
+          if (!adminDoc.exists()) {
+            // Si el usuario no es un administrador, cerrar sesión y redirigir a login.html
+            await auth.signOut(); // Cerrar sesión
+            window.location.href = "login.html";
+          } else {
+            // Guardar el cargo en localStorage
+            const data = adminDoc.data();
+            localStorage.setItem('cargo', data.cargo);
+
+            // Si el usuario es un administrador, mostrar el panel sin desenfoque
+            const adminPanel = document.getElementById("admin-panel");
+            adminPanel.classList.remove("blur", "hidden");
+            document.getElementById("loading-message").style.display = "none";
+
+            // Ocultar botones según el cargo
+            const cargo = data.cargo;
+            if (cargo !== 'admin-principal') {
+              document.getElementById('descargar-formato-facturas-btn').style.display = 'none';
+              document.getElementById('exportar-excel-btn').style.display = 'none';
+            }
+            // NUEVO: ocultar botones de eliminar y borrar rango si es trabajador
+            if (cargo === 'trabajador') {
+              document.getElementById('delete-range-btn').style.display = 'none';
+              // Ocultar los botones de eliminar después de que el DOM esté listo
+              setTimeout(() => {
+                document.querySelectorAll('.eliminar-btn').forEach(btn => btn.style.display = 'none');
+                document.querySelectorAll('.editar-btn').forEach(btn => btn.style.display = 'none');
+              }, 500);
+            }
+          }
+        } catch (error) {
+          console.error("Error al verificar permisos:", error);
+          // Si hay un error (por ejemplo, permisos insuficientes), cerrar sesión y redirigir a login.html
+          await auth.signOut();
+          window.location.href = "login.html";
+        }
+      }
+    });
+  </script>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
